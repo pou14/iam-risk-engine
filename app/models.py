@@ -1,20 +1,15 @@
-"""Data models for IAM entities and events."""
-
-from dataclasses import dataclass
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.ext.declarative import declarative_base
 from datetime import datetime
-from typing import List, Optional
 
+Base = declarative_base()
 
-@dataclass
-class Principal:
-    id: str
-    roles: List[str]
-    last_seen: Optional[datetime] = None
+class LoginEvent(Base):
+    __tablename__ = "login_events"
 
-
-@dataclass
-class ActionEvent:
-    principal_id: str
-    action: str
-    resource: str
-    timestamp: datetime
+    id = Column(Integer, primary_key=True, index=True)
+    user = Column(String, index=True)
+    country = Column(String)
+    device = Column(String)
+    time = Column(DateTime, default=datetime.utcnow)
+    mfa_attempts = Column(Integer, default=0)

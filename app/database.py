@@ -1,8 +1,7 @@
-"""Database utilities for persisting IAM data."""
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
-from typing import Any, Dict
+SQLALCHEMY_DATABASE_URL = "sqlite:///./iam_risk.db"
 
-
-def get_connection() -> Dict[str, Any]:
-    """Return a placeholder connection object."""
-    return {"status": "disconnected"}
+engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
